@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Job Application – Basic Details</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f1f2fa;--card:#fff;--text:#1e1b3a;--muted:#6b6f85;--border:#dfe1ee;--primary:#4f46e5;--primary-text:#fff;--err:#d92d4b;--ok:#0f9d6b;--field:#f8f9fe;--shadow:0 18px 50px rgba(30,27,75,.14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f1c;--card:#161a2e;--text:#eceefb;--muted:#98a0c0;--border:#2a3050;--primary:#8b8dff;--primary-text:#0d0f1c;--err:#ff7b92;--ok:#4fd6a0;--field:#0f1324;--shadow:0 18px 50px rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0f1c;--card:#161a2e;--text:#eceefb;--muted:#98a0c0;--border:#2a3050;--primary:#8b8dff;--primary-text:#0d0f1c;--err:#ff7b92;--ok:#4fd6a0;--field:#0f1324;--shadow:0 18px 50px rgba(0,0,0,.5);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 400px at 85% -5%,rgba(99,102,241,.16),transparent),var(--bg);color:var(--text);font-family:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:820px;margin:0 auto;padding:28px 14px 48px}
+header{position:relative;background:linear-gradient(135deg,#1e1b4b 0%,#3730a3 55%,#4f46e5 100%);color:#fff;border-radius:22px;padding:34px 34px 62px;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.08)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:22px}
+.brand i{width:30px;height:30px;border-radius:9px;background:#fff;display:grid;place-items:center;color:#3730a3;font-style:normal;font-weight:800}
+header h1{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600;font-size:2.1rem;line-height:1.15;margin:0 0 10px;max-width:520px}
+header p{margin:0;opacity:.88;max-width:480px}
+.partners{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.partners span{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 12px;font-size:.8rem}
+.lnk{position:absolute;z-index:2;top:22px;right:22px;padding:7px 16px;font-size:.85rem;color:#fff;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.1)}
+form{background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);margin:-34px 18px 0;padding:26px 30px;position:relative}
+.prog{margin-bottom:24px}
+.pt{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:6px}
+.pt b{color:var(--primary)}
+.pbar{height:8px;background:var(--field);border:1px solid var(--border);border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6366f1,#22c1c3);border-radius:99px;transition:width .3s}
+form{counter-reset:s}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.08rem;padding:0 0 14px;width:100%;float:left;margin-bottom:0}
+legend::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--primary);color:var(--primary-text);display:grid;place-items:center;font-size:.85rem}
+legend+.grid{clear:both}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.full{grid-column:1/-1}
+label.l{display:block;font-size:.86rem;font-weight:600;margin-bottom:6px}
+label.l span{color:var(--err)}
+input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea,#lu,#lp{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:12px;background:var(--field);color:var(--text);font:inherit;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 22%,transparent)}
+.radios{display:flex;gap:8px;flex-wrap:wrap}
+.radios label{position:relative;display:flex;align-items:center;border:1.5px solid var(--border);background:var(--field);border-radius:999px;padding:9px 18px;font-size:.92rem;cursor:pointer}
+.radios input{position:absolute;opacity:0}
+.radios label:has(input:checked){background:var(--primary);border-color:var(--primary);color:var(--primary-text);font-weight:600}
+.radios label:has(input:focus-visible){box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 25%,transparent)}
+.err{color:var(--err);font-size:.8rem;min-height:1.1em;margin-top:4px}
+.invalid{border-color:var(--err)!important}
+.valid{border-color:var(--ok)!important}
+.photo-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+#prev,.ph{width:104px;height:104px;border-radius:50%;object-fit:cover;flex:none}
+#prev{display:none;border:3px solid var(--primary)}
+.ph{display:grid;place-items:center;text-align:center;font-size:.78rem;color:var(--muted);border:2px dashed var(--border);background:var(--field)}
+#prev[style*="block"]+.ph{display:none}
+input[type=file]{padding:10px;border:1.5px dashed var(--border);border-radius:12px;background:var(--field);color:var(--text);font:inherit;max-width:100%}
+.hint{color:var(--muted);font-size:.8rem;margin-top:4px}
+.actions{display:flex;gap:12px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}
+button{padding:12px 26px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:transparent;color:var(--text);transition:transform .1s,box-shadow .15s}
+button:hover{transform:translateY(-1px)}
+button.p{background:var(--primary);color:var(--primary-text);border-color:var(--primary);box-shadow:0 8px 20px color-mix(in srgb,var(--primary) 35%,transparent)}
+button:disabled{opacity:.6}
+#result,.panel{display:none;background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:26px 30px;margin:18px 18px 0}
+#result h2,.panel h2{margin:0 0 6px;color:var(--primary);font-family:Fraunces,Georgia,serif;font-size:1.4rem}
+#result.done h2{color:var(--ok)}
+#result .hint{margin:0 0 16px}
+#rimg{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--primary);margin-bottom:16px}
+#result dl{display:grid;grid-template-columns:140px 1fr;gap:10px 14px;margin:0}
+#result dt{color:var(--muted)}#result dd{margin:0;font-weight:600;word-break:break-word}
+.panel{margin:0}
+.dh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.dact{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
+.dact button{padding:9px 18px}
+.tw{overflow-x:auto;border:1px solid var(--border);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;white-space:nowrap}
+tbody tr:hover{background:var(--field)}
+td:nth-child(11){white-space:normal;min-width:180px}
+th{background:var(--field);font-weight:700}
+.th{width:40px;height:40px;object-fit:cover;border-radius:50%}
+@media(max-width:600px){header{padding:26px 22px 56px}header h1{font-size:1.65rem}.grid{grid-template-columns:1fr}form{margin:-34px 8px 0;padding:20px 18px}#result{margin:14px 8px 0;padding:20px 18px}#result dl{grid-template-columns:110px 1fr}.lnk{top:16px;right:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><button type="button" class="lnk" id="bAdmin">Admin</button><div class="brand"><i>C</i>Careers Portal</div><h1>Start your career with the right company</h1><p>Complete your profile in a few minutes. Your details are reviewed before they are submitted.</p><div class="partners"><span>TCS</span><span>Infosys</span><span>Wipro</span><span>Zoho</span></div></header>
+<form id="f" novalidate onsubmit="return false"><div class="prog"><div class="pt"><span>Application progress</span><b id="pp">0%</b></div><div class="pbar"><i id="pb"></i></div></div>
+<fieldset>
+<legend>Personal Information</legend>
+<div class="grid">
+<div class="full"><label class="l" for="name">Full Name <span>*</span></label>
+<input type="text" id="name" placeholder="e.g. Priya Sharma" autocomplete="name"><div class="err" id="e-name"></div></div>
+<div><label class="l">Gender <span>*</span></label>
+<div class="radios" id="gender">
+<label><input type="radio" name="gender" value="Female"> Female</label>
+<label><input type="radio" name="gender" value="Male"> Male</label>
+<label><input type="radio" name="gender" value="Other"> Other</label></div>
+<div class="err" id="e-gender"></div></div>
+<div><label class="l" for="age">Age <span>*</span></label>
+<input type="number" id="age" placeholder="18 – 60" min="18" max="60"><div class="err" id="e-age"></div></div>
+<div class="full"><label class="l" for="photo">Photograph <span>*</span></label>
+<div class="photo-row"><img id="prev" alt="Photo preview"><div class="ph">Add<br>photo</div><div><input type="file" id="photo" accept="image/jpeg,image/png"><div class="hint">JPG or PNG, maximum 2 MB (passport-size preferred)</div><div class="err" id="e-photo"></div></div></div></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Qualification &amp; Job Preference</legend>
+<div class="grid">
+<div><label class="l" for="degree">Degree <span>*</span></label>
+<select id="degree"><option value="">-- Select degree --</option><option>MCA</option><option>BCA</option><option>BSc CS</option><option>MSc CS</option></select>
+<div class="err" id="e-degree"></div></div>
+<div><label class="l" for="role">Job Role <span>*</span></label>
+<select id="role"><option value="">-- Select role --</option><option>Developer</option><option>Analyst</option><option>Tester</option><option>Software Architect</option></select>
+<div class="err" id="e-role"></div></div>
+<div class="full"><label class="l" for="company">Preferred Company <span>*</span></label>
+<select id="company"><option value="">-- Select company --</option><option>TCS</option><option>Infosys</option><option>Wipro</option><option>Zoho</option></select>
+<div class="err" id="e-company"></div></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Contact Details</legend>
+<div class="grid">
+<div><label class="l" for="email">Email Address <span>*</span></label>
+<input type="email" id="email" placeholder="name@example.com" autocomplete="email"><div class="err" id="e-email"></div></div>
+<div><label class="l" for="phone">Mobile Number <span>*</span></label>
+<input type="tel" id="phone" placeholder="10-digit number" maxlength="10" inputmode="numeric" autocomplete="tel"><div class="err" id="e-phone"></div></div>
+<div class="full"><label class="l" for="address">Address <span>*</span></label>
+<textarea id="address" rows="3" placeholder="Street, City, State, PIN"></textarea><div class="err" id="e-address"></div></div>
+</div>
+</fieldset>
+
+<div class="actions"><button type="reset" id="reset">Reset</button><button type="submit" class="p">Review &amp; Continue</button></div>
+</form>
+
+<section id="result" aria-live="polite"><h2 id="rt">Preview your details</h2><p id="rn" class="hint">Please review everything before final submission.</p><img id="rimg" alt="Photograph preview"><dl id="out"></dl><div class="actions" id="ra"><button type="button" id="bEdit">Edit</button><button type="button" id="bDl">Download my details</button><button type="button" class="p" id="bOk">Confirm &amp; Submit</button></div></section>
+<section id="login" class="panel"><h2>Admin Login</h2><form id="lform" novalidate><label class="l" for="lu">Username</label><input type="text" id="lu" autocomplete="username"><label class="l" for="lp" style="margin-top:12px">Password</label><input type="password" id="lp" autocomplete="current-password"><div class="err" id="lerr"></div><div class="actions"><button type="button" id="lcancel">Back</button><button type="submit" class="p">Login</button></div></form></section>
+<section id="dash" class="panel"><div class="dh"><div><h2>Admin Dashboard</h2><div class="hint" id="dst"></div></div><div class="dact"><button type="button" id="lref">Refresh</button><button type="button" class="p" id="adl">Download CSV</button><button type="button" id="lout">Logout</button></div></div><div class="tw"><table><thead><tr><th>#</th><th>Photo</th><th>Name</th><th>Gender</th><th>Age</th><th>Degree</th><th>Job Role</th><th>Company</th><th>Email</th><th>Mobile</th><th>Address</th><th>Submitted</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+</div>
+
+<script>
+/* ====== SETUP: paste your Google Apps Script Web app URL between the quotes ====== */
+window.APP_CONFIG={API_URL:https://script.google.com/macros/s/AKfycbwOv0GRCBaHuPkFOmh1TtoQyFIF_0UldDisS7rq6F5xiixi0wbhraFRnYuxFJ2p_MQaMQ/exec};
+window.addEventListener('error',function(e){var d=document.getElementById('jsErr');if(!d){d=document.createElement('div');d.id='jsErr';d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99;background:#b91c1c;color:#fff;padding:10px 16px;font:14px sans-serif';document.body.appendChild(d)}d.textContent='Page script error: '+e.message});
+</script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var rules={
+name:function(v){if(!v)return"Name is required.";if(!/^[A-Za-z][A-Za-z .'-]{2,49}$/.test(v))return"Enter 3–50 letters only (no numbers).";return""},
+age:function(v){if(!v)return"Age is required.";var n=Number(v);if(!Number.isInteger(n)||n<18||n>60)return"Age must be a whole number from 18 to 60.";return""},
+degree:function(v){return v?"":"Please select a degree."},
+role:function(v){return v?"":"Please select a job role."},
+company:function(v){return v?"":"Please select a company."},
+email:function(v){if(!v)return"Email is required.";if(!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v))return"Enter a valid email address.";return""},
+phone:function(v){if(!v)return"Mobile number is required.";if(!/^[6-9]\d{9}$/.test(v))return"Enter a valid 10-digit number starting with 6–9.";return""},
+address:function(v){if(!v)return"Address is required.";if(v.length<10)return"Address must be at least 10 characters.";return""}
+};
+function check(id){
+var el=$(id),msg=rules[id](el.value.trim());
+$("e-"+id).textContent=msg;
+el.classList.toggle("invalid",!!msg);el.classList.toggle("valid",!msg);
+return !msg;
+}
+function checkGender(){
+var g=document.querySelector('input[name="gender"]:checked');
+$("e-gender").textContent=g?"":"Please select a gender.";
+return !!g;
+}
+Object.keys(rules).forEach(function(id){
+var el=$(id);
+el.addEventListener("blur",function(){check(id)});
+el.addEventListener("input",function(){if(el.classList.contains("invalid"))check(id)});
+el.addEventListener("change",function(){check(id)});
+});
+$("phone").addEventListener("input",function(e){e.target.value=e.target.value.replace(/\D/g,"")});
+function checkPhoto(){var f=$("photo").files[0],msg="";
+if(!f)msg="Please upload a photograph.";
+else if(!/^image\/(jpeg|png)$/.test(f.type))msg="Only JPG or PNG images are allowed.";
+else if(f.size>2*1024*1024)msg="Image must be 2 MB or smaller.";
+$("e-photo").textContent=msg;return !msg}
+$("photo").addEventListener("change",function(){
+var p=$("prev");
+if(!checkPhoto()){p.style.display="none";p.removeAttribute("src");return}
+var r=new FileReader();r.onload=function(){p.src=r.result;p.style.display="block"};r.readAsDataURL($("photo").files[0]);
+});
+document.querySelectorAll('input[name="gender"]').forEach(function(r){r.addEventListener("change",checkGender)});
+$("f").addEventListener("submit",function(e){
+e.preventDefault();
+var ok=true;
+Object.keys(rules).forEach(function(id){if(!check(id))ok=false});
+if(!checkGender())ok=false;
+if(!checkPhoto())ok=false;
+if(!ok){var first=document.querySelector(".invalid");if(first)first.focus();$("result").style.display="none";return}
+var g=document.querySelector('input[name="gender"]:checked').value;
+var rows=[["Name",$("name").value.trim()],["Gender",g],["Age",$("age").value],["Degree",$("degree").value],["Job Role",$("role").value],["Company",$("company").value],["Email",$("email").value.trim()],["Mobile",$("phone").value],["Address",$("address").value.trim()]];
+var out=$("out");out.textContent="";
+rows.forEach(function(r){var dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=r[0];dd.textContent=r[1];out.appendChild(dt);out.appendChild(dd)});
+$("rimg").src=$("prev").src;$("result").className="";$("rt").textContent="Preview your details";$("rn").style.display="block";$("ra").style.display="flex";$("bEdit").style.display="";$("bOk").style.display="";$("rn").textContent="Please review everything before final submission.";
+$("result").style.display="block";$("result").scrollIntoView({behavior:"smooth"});
+});
+$("bEdit").addEventListener("click",function(){$("result").style.display="none";$("f").scrollIntoView({behavior:"smooth"})});
+var API_URL=String((window.APP_CONFIG&&window.APP_CONFIG.API_URL)||'').trim(),cred={u:'',p:''};
+function post(o){if(!/^https:\/\/script\.google\.com\/macros\/s\/[^\s]+\/exec$/.test(API_URL))return Promise.reject(new Error('the Web app URL is not set correctly in index.html (it must start with https://script.google.com/macros/s/ and end with /exec)'));
+return fetch(API_URL,{method:'POST',body:JSON.stringify(o)}).catch(function(){throw new Error('could not reach the server. Redeploy the Apps Script as a Web app with access set to Anyone')}).then(function(r){return r.text()}).then(function(t){var j;try{j=JSON.parse(t)}catch(e){throw new Error('the server did not return data. Redeploy the Apps Script as a Web app with access set to Anyone')}if(!j.ok)throw new Error(j.error||'server error');return j})}
+var dbP=Promise.resolve({collection:function(){return{
+add:function(r){return post({action:'add',data:r})},
+get:function(){return post({action:'list',user:cred.u,pass:cred.p}).then(function(j){return{docs:j.rows.map(function(x){x.photo=x.photoId?'https://drive.google.com/thumbnail?id='+encodeURIComponent(x.photoId)+'&sz=w80':'';return{data:function(){return x}}})}})}}}});
+var dlP=Promise.resolve({save:function(o){var a=document.createElement('a'),u=URL.createObjectURL(new Blob([o.data],{type:'text/csv;charset=utf-8'}));a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000);return Promise.resolve()}});
+var COLS=['Name','Gender','Age','Degree','Job Role','Company','Email','Mobile','Address','Submitted At'];
+var KEYS=['name','gender','age','degree','role','company','email','phone','address','submittedAt'];
+function cell(v){v=String(v==null?'':v);if(/^[=+@-]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
+function toCsv(rows){var l=[COLS.map(cell).join(',')];rows.forEach(function(r){l.push(KEYS.map(function(k){return cell(r[k])}).join(','))});return '\ufeff'+l.join('\r\n')}
+function thumb(){var im=$('prev'),c=document.createElement('canvas'),W=160,H=200;c.width=W;c.height=H;var x=c.getContext('2d'),iw=im.naturalWidth,ih=im.naturalHeight,s=Math.max(W/iw,H/ih),sw=W/s,sh=H/s;x.drawImage(im,(iw-sw)/2,(ih-sh)/2,sw,sh,0,0,W,H);return c.toDataURL('image/jpeg',0.7)}
+function rec(withPhoto){var r={name:$('name').value.trim(),gender:document.querySelector('input[name=gender]:checked').value,age:Number($('age').value),degree:$('degree').value,role:$('role').value,company:$('company').value,email:$('email').value.trim(),phone:$('phone').value,address:$('address').value.trim()};if(withPhoto)r.photo=thumb();return r}
+$('bDl').addEventListener('click',async function(){var r=rec(false);r.submittedAt=new Date().toISOString();try{var d=await dlP;if(!d)throw 0;await d.save({filename:'my-job-details.csv',data:toCsv([r])})}catch(e){if(!e||e.code!=='declined')$('rn').textContent='Download is not available here. Please try again.'}});
+$('bOk').addEventListener('click',async function(){var b=$('bOk');b.disabled=true;$('rn').style.display='block';$('rn').textContent='Saving...';
+try{var db=await dbP;if(!db)throw 0;var r=rec(true);r.submittedAt=new Date().toISOString();await db.collection('submissions').add(r);
+$('result').className='done';$('rt').textContent='✔ Details submitted successfully';$('rn').textContent='Your details were saved. You can download a copy below.';$('bEdit').style.display='none';b.style.display='none'}
+catch(e){$('rn').textContent='Could not save your details: '+((e&&e.message)||'unknown error')+'. You can still download a copy.'}
+b.disabled=false});
+function show(id){['f','result','login','dash'].forEach(function(p){$(p).style.display=(p===id)?'block':'none'});document.querySelector('header').style.display=(id==='dash')?'none':'block';document.querySelector('.wrap').style.maxWidth=(id==='dash')?'1200px':''}
+var rows=[];
+async function load(){var body=$('tb'),st=$('dst');body.textContent='';st.textContent='Loading...';
+try{var db=await dbP;if(!db)throw 0;var snap=await db.collection('submissions').get();rows=snap.docs.map(function(d){return d.data()});rows.sort(function(a,b){return String(b.submittedAt).localeCompare(String(a.submittedAt))});
+st.textContent=rows.length+' submission(s)';
+rows.forEach(function(r,i){var tr=document.createElement('tr'),td=document.createElement('td');td.textContent=i+1;tr.appendChild(td);
+td=document.createElement('td');if(typeof r.photo==='string'&&r.photo.indexOf('https://drive.google.com/')===0){var im=document.createElement('img');im.src=r.photo;im.className='th';im.alt='';td.appendChild(im)}tr.appendChild(td);
+KEYS.forEach(function(k){var c=document.createElement('td');c.textContent=(k==='submittedAt'&&r[k])?new Date(r[k]).toLocaleString():(r[k]==null?'':r[k]);tr.appendChild(c)});
+body.appendChild(tr)})}
+catch(e){rows=[];st.textContent='Could not load submissions. Please log in again.'}}
+$('bAdmin').addEventListener('click',function(){$('lerr').textContent='';$('lu').value='';$('lp').value='';show('login')});
+$('lcancel').addEventListener('click',function(){show('f')});
+$('lform').addEventListener('submit',async function(e){e.preventDefault();cred={u:$('lu').value.trim(),p:$('lp').value};try{await post({action:'list',user:cred.u,pass:cred.p})}catch(x){$('lerr').textContent='Invalid username or password.';return}show('dash');load()});
+$('lout').addEventListener('click',function(){show('f')});
+$('lref').addEventListener('click',function(){load()});
+$('adl').addEventListener('click',async function(){if(!rows.length){$('dst').textContent='No data to download.';return}try{var d=await dlP;if(!d)throw 0;await d.save({filename:'job-applications.csv',data:toCsv(rows)})}catch(e){if(!e||e.code!=='declined')$('dst').textContent='Download is not available here.'}});
+$("f").addEventListener("reset",function(){
+document.querySelectorAll(".err").forEach(function(x){x.textContent=""});
+$("prev").style.display="none";$("prev").removeAttribute("src");
+document.querySelectorAll(".valid,.invalid").forEach(function(x){x.classList.remove("valid","invalid")});
+$("result").style.display="none";
+});
+function prog(){var ids=['name','age','degree','role','company','email','phone','address'],n=0;ids.forEach(function(i){if($(i).value.trim())n++});if(document.querySelector('input[name=gender]:checked'))n++;if($('photo').files[0])n++;var p=Math.round(n/10*100);$('pb').style.width=p+'%';$('pp').textContent=p+'%'}
+$('f').addEventListener('input',prog);$('f').addEventListener('change',prog);$('f').addEventListener('reset',function(){setTimeout(prog,0)});
+})();
+</script>
+</body>
+</html>
